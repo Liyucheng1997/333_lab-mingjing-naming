@@ -4,8 +4,6 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: './',
   plugins: [react()],
-  server: {
-    port: 5173,
-    proxy: { '/api': 'http://localhost:8787', '/generated': 'http://localhost:8787' },
-  },
+  server: { port: 5173 },
+  build: { assetsInlineLimit: 0, chunkSizeWarningLimit: 900 },
 })
